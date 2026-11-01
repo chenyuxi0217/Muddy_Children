@@ -9,6 +9,9 @@
 html[lang="en"] h1{font-family:Georgia,serif;line-height:1.2;font-size:47px;letter-spacing:-1px}
 html[lang="en"] .lab-toolbar{flex-wrap:wrap}
 html[lang="en"] .announcement-toggle{font-size:10px}
+html[lang="en"] {
+  --sans: Arial, Helvetica, sans-serif;
+}
 @media(min-width:1550px){main,footer{max-width:1300px}.hero{margin-bottom:40px}main{padding-top:54px}.scene{min-height:290px}.graph-wrap{height:296px}}
 @media(max-width:1380px){main{margin:0 40px}footer{margin:0 40px}header{padding:0 40px}.presets{gap:4px}.chip{padding:6px 7px}.announcement-toggle{font-size:10px}}
 @media(max-width:1100px){main{margin:0 26px;padding-top:36px}header{padding:0 26px;height:78px}footer{margin:0 26px}.hero-note{display:none}h1{font-size:36px}.lab-toolbar{flex-wrap:wrap;gap:12px}.announcement-toggle{margin-left:auto}.toolbar-left{gap:12px}.scene-panel,.model-panel{padding:20px 19px}.child svg{height:110px}.panel-note{font-size:9px}.perspectives button{padding:5px 7px}.ghost-toggle{font-size:8px}.graph-wrap{height:282px}.below{gap:24px}.graph-fullscreen{padding:24px}}
