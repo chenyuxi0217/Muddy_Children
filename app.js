@@ -22,7 +22,8 @@ const copy = {
     model:'克里普克模型', worlds:'个可能世界', expand:'放大模型', close:'关闭放大模型', regionCaption:'彩色椭圆：各孩子仍认为可能的世界',
     showRemoved:'显示已排除世界', possible:'他认为可能的世界', actualLegend:'真实世界',
     detailPrompt:'点击一个节点，查看这个可能世界', noMud:'无人有泥巴', muddyIn:'有泥巴', excluded:'已排除', retained:'仍可能',
-    footnote:'1 = 有泥巴，0 = 干净；位序为 A、B、C…；连线双向，自环省略。',
+    footnote:'每个节点代表一种可能的情形，我们称这些节点为可能世界。1 = 有泥巴，0 = 干净，位序为 A、B、C…',
+    relationsHint:'连线表示的是双向箭头。一个从 s 到 v 的箭头表示：在可能世界 s 中，箭头所对应颜色的孩子基于直接观察认为自己处于可能世界 v 中是有可能的。我们省略了节点到自身的连线。',
     process:'推理进程', initial:'初始状态', announcement:'公开公告', round:'第 {n} 轮', complete:'推理完成', fixed:'模型不再变化',
     reset:'重新开始', previous:'上一步', play:'自动演示', pause:'暂停演示', next:'下一轮提问', nextAnnouncement:'作出公开公告', finished:'已得出答案',
     initialExplain:'<strong>每个孩子都不知道自己的状态。</strong>所有 {total} 种分布都有可能；每人只在自己有无泥巴的两个世界之间犹豫。',
@@ -35,14 +36,13 @@ const copy = {
     info1Title:'为什么沉默也是信息？',
     info1:'如果只有一个泥孩，他看见其他人都干净，就能在公告后立即确定自己有泥巴。如果无人站出，大家便能排除「只有一人有泥巴」。继续推理，有 k 个泥孩时，他们会在第 k 次提问时一起站出。',
     info2Title:'让可能世界逐步收缩',
-    info2:'节点表示泥巴分布，连线表示孩子无法区分的世界。由于规则、推理能力和公开历史都是共同知识，每个孩子都能推导出当前模型的全部节点与连线；尚未确定的是，真实世界究竟是哪一个节点。公告与公开回应不断排除不相容的世界，使模型逐步收缩。',
-    info2More:'模型已知，为什么还不知道答案？', info2Detail:'每一轮，孩子们都用上一轮模型计算各个世界里的站出者，再按实际公开观察到的名单删去不符的世界，因此能同步推导出同一个新模型。图中深绿的真实节点与各孩子的彩色椭圆，是为方便观察者理解而标出的。孩子能根据眼前的泥巴识别自己的候选节点，但未必知道哪一个才是真实世界。',
+    info2:'由于规则、推理能力和公开历史都是共同知识，每个孩子都能推导出当前模型的全部节点与连线；尚未确定的是，真实世界究竟是哪一个节点。公告与公开回应不断排除不相容的世界，使模型逐步收缩。',
     info3Title:'已知的信息，为何仍有作用？',
     info3:'至少两人有泥巴时，孩子们起初已各自知道「有人有泥巴」，但这还不是共同知识。爸爸公开宣布后，人人知道、人人知道别人知道……，形成递归的共同保证。看似重复的公告，改变了他们关于彼此知识的知识，因此仍能推动推理。',
     footer:'为好奇心而做 · 一个可以亲手推演的思想实验', references:'进一步阅读', referenceLead:'进一步阅读：', source1:'公开宣告', source1Free:'配套讲义', referenceOpen:'（', referenceClose:'）',
     minMud:'有初始公告时，至少要有一位泥孩。关闭公告后可尝试全员干净。',
     needMud:'已为 A 添加泥巴，使「至少一人有泥巴」的公告为真。', copied:'实验链接已复制', copyFailed:'可复制浏览器地址来分享这个实验。',
-    regionsHint:'椭圆颜色与 A、B、C… 对应；圈住两个世界表示仍不确定，只剩一个表示已知自己的状态。',
+    regionsHint:'椭圆圈住的可能世界是对应颜色的孩子在真实世界中仍认为自己可能处于的世界。',
     regionDescription:'{child} 仍认为可能：{worlds}',
     roundA11y:'观察第 {n} 次提问后的回应', initialA11y:'查看最初的完整模型', announcementA11y:'查看公开公告后的模型',
     selectedWorld:'所选世界', keyboard:'空格或回车选择世界',
@@ -62,7 +62,8 @@ const copy = {
     model:'The Kripke model', worlds:'possible worlds', expand:'Expand model', close:'Close expanded model', regionCaption:'Colored ellipses: each child’s possible worlds',
     showRemoved:'Show eliminated', possible:'Worlds they consider possible', actualLegend:'Actual world',
     detailPrompt:'Select a node to inspect a possible world', noMud:'Nobody is muddy', muddyIn:'muddy', excluded:'Eliminated', retained:'Still possible',
-    footnote:'1 = muddy, 0 = clean; order: A, B, C…; links are bidirectional; self-loops are implicit.',
+    footnote:'Each node represents a possible situation; we call these nodes possible worlds. 1 = muddy, 0 = clean; the bit order is A, B, C…',
+    relationsHint:'Each link represents arrows in both directions. An arrow from s to v means that, in possible world s, the child whose color matches the arrow considers it possible, based on direct observation, that they are in possible world v. Links from a node to itself are omitted.',
     process:'The reasoning', initial:'Initial model', announcement:'Announcement', round:'Round {n}', complete:'Puzzle solved', fixed:'A fixed point',
     reset:'Restart', previous:'Previous step', play:'Auto-play', pause:'Pause', next:'Ask next round', nextAnnouncement:'Announce first', finished:'Answer reached',
     initialExplain:'<strong>Nobody knows their own status yet.</strong> All {total} distributions are possible. Each child is uncertain between two worlds that differ only in their own mud.',
@@ -77,14 +78,13 @@ const copy = {
     info1Title:'When silence becomes information',
     info1:'With just one muddy child, seeing everyone else clean makes the announcement enough to know. If nobody steps forward, “only one is muddy” can be ruled out. Repeat this reasoning: with k muddy children, they step forward together on request k.',
     info2Title:'A shrinking world of possibilities',
-    info2:'Nodes represent mud distributions; links join worlds a child cannot distinguish. Because the rules, reasoning assumptions, and public history are common knowledge, every child can reconstruct all the worlds and links in the current model. What may remain uncertain is which node is the actual world. Announcements and public responses remove incompatible worlds, shrinking the model.',
-    info2More:'Knowing the model, but not the answer', info2Detail:'Each round, the children use the previous model to calculate who would respond in every world, then eliminate worlds that disagree with the publicly observed responders. They can therefore reconstruct the same updated model. The dark green actual node and colored possibility ellipses are marked for the observer. Each child can identify their candidate nodes from the mud they see, without necessarily knowing which is actual.',
+    info2:'Because the rules, reasoning assumptions, and public history are common knowledge, every child can reconstruct all the worlds and links in the current model. What may remain uncertain is which node is the actual world. Announcements and public responses remove incompatible worlds, shrinking the model.',
     info3Title:'Why announce what everyone knows?',
     info3:'With at least two muddy children, everyone initially knows that someone is muddy, but this fact is not yet common knowledge. Father\'s public announcement makes everyone know it, know that everyone knows it, and so on. Although the announcement may seem redundant, it changes what the children know about one another\'s knowledge, allowing their reasoning to progress.',
     footer:'Made for curiosity · A thought experiment you can play with', references:'Further reading', referenceLead:'Further reading: ', source1:'Public Announcements', source1Free:'Companion slides', referenceOpen:' (', referenceClose:')',
     minMud:'With the initial announcement on, at least one child must be muddy. Turn it off to try an all-clean world.',
     needMud:'A is now muddy so that the announcement “At least one is muddy” is true.', copied:'Experiment link copied', copyFailed:'Copy the browser address to share this experiment.',
-    regionsHint:'Colors match A, B, C… Two enclosed worlds mean uncertainty; one remaining world means they know their own status.',
+    regionsHint:'The possible worlds enclosed by each ellipse are those that the child of the corresponding color still considers possible in the actual world.',
     regionDescription:'{child} considers possible: {worlds}',
     roundA11y:'Observe the response after request {n}', initialA11y:'View the initial full model', announcementA11y:'View the model after the announcement',
     selectedWorld:'Selected world', keyboard:'Press Enter or Space to select',
@@ -186,7 +186,10 @@ function render() {
         <div class="perspective-bar model-view-options"><span class="region-caption">${t('regionCaption')}</span><label class="ghost-toggle"><input id="ghost-toggle" type="checkbox" ${state.ghost ? 'checked' : ''}>${t('showRemoved')}</label></div>
         <div class="graph-wrap">${graphMarkup(snapshot)}</div>
         <div class="model-caption"><div class="graph-legend"><div class="edge-legend">${letters.slice(0,state.n).map((letter,i) => `<span class="legend-item"><i style="background:${colors[i]}"></i>${letter}</span>`).join('')}</div><span class="actual-legend">${t('actualLegend')}</span></div>
-        <div class="world-detail"><span>${selectedDetail}</span>${selected !== null ? `<span>${snapshot.worlds.includes(selected) ? t('retained') : t('excluded')}</span>` : ''}</div><p class="model-footnote">${t('regionsHint')}</p><p class="model-footnote">${t('footnote')}</p></div>
+        <div class="world-detail"><span>${selectedDetail}</span>${selected !== null ? `<span>${snapshot.worlds.includes(selected) ? t('retained') : t('excluded')}</span>` : ''}</div>
+        <p class="model-footnote">${t('footnote')}</p>
+        <p class="model-footnote">${t('relationsHint')}</p>
+        <p class="model-footnote">${t('regionsHint')}</p></div>
         <div class="model-navigation"><span class="model-step-status" role="status" aria-live="polite">${phaseTitle(snapshot)} · ${state.step + 1} / ${history.length}</span><div class="model-step-actions"><button id="model-previous" class="btn" ${state.step === 0 ? 'disabled' : ''}>${icon('back')}${t('previous')}</button><button id="model-next" class="btn primary" ${done ? 'disabled' : ''}>${done ? snapshot.stagnant ? t('fixed') : t('finished') : state.step === 0 && state.announce ? t('nextAnnouncement') : t('next')}${icon('arrow')}</button></div></div>
       </section>
     </div>
@@ -197,7 +200,7 @@ function render() {
   </section>
   <section class="below" id="background" aria-label="${t('backgroundLabel')}">
     <article class="info-card"><div class="info-index">01 / THE PUZZLE</div><h2>${t('info1Title')}</h2><p>${t('info1')}</p></article>
-    <article class="info-card"><div class="info-index">02 / POSSIBLE WORLDS</div><h2>${t('info2Title')}</h2><p>${t('info2')}</p><details><summary>${t('info2More')}</summary><p>${t('info2Detail')}</p></details></article>
+    <article class="info-card"><div class="info-index">02 / POSSIBLE WORLDS</div><h2>${t('info2Title')}</h2><p>${t('info2')}</p></article>
     <article class="info-card"><div class="info-index">03 / COMMON KNOWLEDGE</div><h2>${t('info3Title')}</h2><p>${t('info3')}</p></article>
   </section>
   </main>
