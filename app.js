@@ -23,7 +23,7 @@ const copy = {
     showRemoved:'显示已排除世界', possible:'他认为可能的世界', actualLegend:'真实世界',
     detailPrompt:'点击一个节点，查看这个可能世界', noMud:'无人有泥巴', muddyIn:'有泥巴', excluded:'已排除', retained:'仍可能',
     footnote:'每个节点代表一种可能的情形，我们称这些节点为可能世界。1 = 有泥巴，0 = 干净，位序为 A、B、C…',
-    relationsHint:'连线表示的是双向箭头。一个从 s 到 v 的箭头表示：在可能世界 s 中，箭头所对应颜色的孩子基于直接观察认为自己处于可能世界 v 中是有可能的。我们省略了节点到自身的连线。',
+    relationsHint:'连线表示的是双向箭头。一个从 s 到 v 的箭头表示：在可能世界 s 中，箭头颜色所对应的孩子基于直接观察认为自己处于可能世界 v 中是有可能的。我们省略了节点到自身的连线。',
     process:'推理进程', initial:'初始状态', announcement:'公开公告', round:'第 {n} 轮', complete:'推理完成', fixed:'模型不再变化',
     reset:'重新开始', previous:'上一步', play:'自动演示', pause:'暂停演示', next:'下一轮提问', nextAnnouncement:'作出公开公告', finished:'已得出答案',
     initialExplain:'<strong>每个孩子都不知道自己的状态。</strong>所有 {total} 种分布都有可能；每人只在自己有无泥巴的两个世界之间犹豫。',
